@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waymark · Travel wishlist</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <p><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.8" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M17.5 5.5 14 14 6.5 18.5 10 10Z" fill="currentColor"/>
+        <circle cx="12" cy="12" r="1.45" fill="#103d40"/>
+      </svg>Waymark</p>
+      <h1>Travel wishlist</h1>
+    </div>
+    <svg class="landscape" viewBox="0 0 600 160" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <circle cx="440" cy="83" r="53" fill="#ffc985"/>
+      <path fill="#548982" d="M80 160 219 81 257 92 340 41 396 88 421 75 480 107 558 52 600 84V160Z"/>
+      <path fill="#a5cabb" d="M294 70 340 41 382 76 345 61 329 70 327 62Z"/>
+      <path fill="#286662" d="M0 160 176 102 248 131 360 79 432 132 520 85 600 103V160Z"/>
+      <path fill="#74b1a1" d="M124 160 315 124H600V160Z"/>
+      <path fill="#184d4d" d="M0 160 152 134 248 144 322 160M460 160 600 84V160"/>
+      <path stroke="#d2e6ca" stroke-width="1.6" stroke-linecap="round" d="M338 130h58m-31 8h76m-92 9h53m17-17h13m-113 8h24"/>
+      <g fill="none" stroke="#ffe0a6" stroke-width="1.6">
+        <path d="M0 101C60 112 156 18 201 47S168 77 187 38Q199 7 263 28" stroke-dasharray="5 6"/>
+        <path d="m254 17 12 12-16 4"/>
+      </g>
+    </svg>
+  </header>
+  <main>
+    <div class="connection"><span id="server" role="status">Connecting…</span><button type="button" id="reload">Reload places</button></div>
+    <section class="panel discovery" aria-labelledby="api-heading">
+      <div class="discovery-heading">
+        <h2 id="api-heading">Find a destination</h2>
+        <small>
+          <a href="https://www.geonames.org/">GeoNames</a> via
+          <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </small>
+      </div>
+      <form id="api-search-form" role="search" novalidate>
+        <input type="search" id="api-query" name="query" minlength="2" maxlength="100"
+               aria-label="City or town" placeholder="City or town, e.g. Bergen" autocomplete="off">
+        <button class="primary" type="submit">Search</button>
+        <button id="api-sample" type="button" title="Load three local examples">Sample</button>
+        <button id="api-clear" type="button" title="Clear search results">Clear</button>
+      </form>
+      <p id="api-status" role="status" aria-live="polite"></p>
+      <div id="api-results" aria-busy="false"></div>
+    </section>
+    <div class="app-shell">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Add destination</h2>
+        <form id="place-form" novalidate>
+          <div class="field">
+            <label for="name">City or place</label>
+            <input id="name" name="name" autocomplete="off" placeholder="e.g. Tallinn" required maxlength="80">
+            <p class="preview">Preview: <span id="preview">Untitled place</span></p>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input id="country" name="country" autocomplete="off" placeholder="e.g. Estonia" required maxlength="60">
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="days">Days</label>
+              <input type="number" id="days" name="days" value="3" min="1" max="90" required>
+            </div>
+            <div class="field">
+              <label for="status">Stage</label>
+              <select id="status" name="status">
+                <option value="saved">Saved</option>
+                <option value="planned">Planned</option>
+                <option value="visited">Visited</option>
+              </select>
+            </div>
+          </div>
+          <p class="preview" id="advice"></p>
+          <div class="form-actions">
+            <button class="primary" id="save" type="submit">Add place</button>
+            <button id="cancel" type="button" hidden>Cancel</button>
+          </div>
+          <p id="message" class="message" role="status"></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="list-title">
+        <div class="list-title">
+          <h2 id="list-title">My places</h2>
+          <p class="summary" id="summary" aria-live="polite">Loading…</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter by travel stage">
+          <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="saved" aria-pressed="false">Saved</button>
+          <button type="button" data-filter="planned" aria-pressed="false">Planned</button>
+          <button type="button" data-filter="visited" aria-pressed="false">Visited</button>
+          <button type="button" id="compact" aria-pressed="false">Compact view</button>
+        </div>
+        <div id="places">
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

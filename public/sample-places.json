@@ -1,0 +1,7 @@
+{
+  "results": [
+    { "name": "Porto", "country": "Portugal", "latitude": 41.1485, "longitude": -8.61097, "timezone": "Europe/Lisbon" },
+    { "name": "Kyoto", "country": "Japan", "latitude": 35.02107, "longitude": 135.75385, "timezone": "Asia/Tokyo" },
+    { "name": "Bergen", "country": "Norway", "latitude": 60.39299, "longitude": 5.32415, "timezone": "Europe/Oslo" }
+  ]
+}
